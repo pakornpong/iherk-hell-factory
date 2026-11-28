@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "elevator-glass",
+  "category": "architecture",
+  "layer": "object",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [1, 1],
+  "palette": "office-day",
+  "materials": {
+    "steel_dark": { "color": "#334155", "kind": "metal" },
+    "steel_frame": { "color": "#64748b", "kind": "metal" },
+    "steel_light": { "color": "#cbd5e1", "kind": "metal" },
+    "floor_plate": { "color": "#1e293b", "kind": "metal" },
+    "glass_shaft": { "color": "#7dd3fc", "kind": "glass" },
+    "led_cyan": { "color": "#38bdf8", "kind": "emissive", "glowRadius": 2, "glowIntensity": 0.65 },
+    "led_amber": { "color": "#f59e0b", "kind": "emissive", "glowRadius": 1, "glowIntensity": 0.5 }
+  },
+  "ops": [
+    { "op": "box", "from": [2, 2, 0], "to": [29, 29, 1], "material": "floor_plate", "part": "base_plate" },
+    { "op": "box", "from": [2, 2, 1], "to": [4, 4, 44], "material": "steel_dark", "part": "pillar_bl" },
+    { "op": "box", "from": [27, 2, 1], "to": [29, 4, 44], "material": "steel_dark", "part": "pillar_br" },
+    { "op": "box", "from": [2, 27, 1], "to": [4, 29, 44], "material": "steel_dark", "part": "pillar_fl" },
+    { "op": "box", "from": [27, 27, 1], "to": [29, 29, 44], "material": "steel_dark", "part": "pillar_fr" },
+    { "op": "box", "from": [4, 2, 2], "to": [27, 3, 42], "material": "glass_shaft", "part": "back_glass" },
+    { "op": "box", "from": [2, 4, 2], "to": [3, 27, 42], "material": "glass_shaft", "part": "left_glass" },
+    { "op": "box", "from": [28, 4, 2], "to": [29, 27, 42], "material": "glass_shaft", "part": "right_glass" },
+    { "op": "box", "from": [4, 27, 2], "to": [9, 28, 38], "material": "steel_light", "part": "door_l" },
+    { "op": "box", "from": [22, 27, 2], "to": [27, 28, 38], "material": "steel_light", "part": "door_r" },
+    { "op": "box", "from": [2, 2, 43], "to": [29, 29, 45], "material": "steel_frame", "part": "header_cap" },
+    { "op": "box", "from": [11, 28, 40], "to": [20, 29, 42], "material": "steel_dark", "part": "indicator_box" },
+    { "op": "box", "from": [13, 29, 41], "to": [18, 29, 41], "material": "led_cyan", "part": "floor_led" },
+    { "op": "box", "from": [25, 29, 17], "to": [26, 29, 20], "material": "steel_dark", "part": "call_panel" },
+    { "op": "voxel", "at": [26, 29, 19], "material": "led_cyan" },
+    { "op": "voxel", "at": [26, 29, 18], "material": "led_amber" },
+    { "op": "box", "from": [6, 27, 1], "to": [25, 28, 1], "material": "led_cyan", "part": "threshold_glow" }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "wall-whiteboard-flow",
+  "category": "wall-decor",
+  "layer": "wall-decor",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [1, 2],
+  "palette": "office-day",
+  "materials": {
+    "frame_silver": { "color": "#94a3b8", "kind": "metal" },
+    "frame_dark": { "color": "#475569", "kind": "metal" },
+    "board_white": { "color": "#f8fafc", "kind": "matte" },
+    "ink_red": { "color": "#ef4444", "kind": "matte" },
+    "ink_blue": { "color": "#3b82f6", "kind": "matte" },
+    "ink_green": { "color": "#22c55e", "kind": "matte" },
+    "ink_amber": { "color": "#f59e0b", "kind": "matte" }
+  },
+  "ops": [
+    { "op": "box", "from": [4, 6, 18], "to": [6, 56, 40], "material": "frame_silver", "part": "frame" },
+    { "op": "box", "from": [6, 8, 20], "to": [6, 54, 38], "material": "board_white", "part": "surface" },
+    { "op": "box", "from": [6, 10, 17], "to": [8, 52, 18], "material": "frame_dark", "part": "tray" },
+    { "op": "box", "from": [7, 14, 19], "to": [7, 18, 19], "material": "ink_red", "part": "marker1" },
+    { "op": "box", "from": [7, 20, 19], "to": [7, 24, 19], "material": "ink_blue", "part": "marker2" },
+    { "op": "box", "from": [7, 26, 19], "to": [7, 29, 19], "material": "frame_dark", "part": "eraser" },
+    { "op": "box", "from": [6, 12, 32], "to": [6, 18, 35], "material": "ink_red", "part": "node_a" },
+    { "op": "box", "from": [6, 19, 33], "to": [6, 26, 33], "material": "ink_amber", "part": "arrow_ab" },
+    { "op": "box", "from": [6, 27, 30], "to": [6, 34, 35], "material": "ink_amber", "part": "node_b" },
+    { "op": "box", "from": [6, 35, 32], "to": [6, 41, 32], "material": "ink_blue", "part": "arrow_bc" },
+    { "op": "box", "from": [6, 42, 30], "to": [6, 49, 35], "material": "ink_blue", "part": "node_c" },
+    { "op": "box", "from": [6, 15, 25], "to": [6, 15, 31], "material": "ink_green", "part": "arrow_ad" },
+    { "op": "box", "from": [6, 14, 22], "to": [6, 25, 25], "material": "ink_green", "part": "node_d" },
+    { "op": "box", "from": [6, 26, 24], "to": [6, 36, 24], "material": "ink_red", "part": "arrow_de" },
+    { "op": "box", "from": [6, 37, 22], "to": [6, 46, 26], "material": "ink_green", "part": "node_e" }
+  ]
+}

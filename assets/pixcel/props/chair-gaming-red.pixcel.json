@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "chair-gaming-red",
+  "category": "furniture",
+  "layer": "object",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [1, 1],
+  "palette": "office-day",
+  "materials": {
+    "metal_dark": { "color": "#171c26", "kind": "metal" },
+    "metal_mid": { "color": "#334155", "kind": "metal" },
+    "leather_black": { "color": "#1e2430", "kind": "matte" },
+    "leather_shade": { "color": "#2d3548", "kind": "matte" },
+    "accent_red": { "color": "#dc2626", "kind": "matte" },
+    "accent_bright": { "color": "#ef4444", "kind": "matte" }
+  },
+  "ops": [
+    { "op": "box", "from": [8, 15, 0], "to": [23, 16, 1], "material": "metal_mid", "part": "base_x" },
+    { "op": "box", "from": [15, 8, 0], "to": [16, 23, 1], "material": "metal_mid", "part": "base_y" },
+    { "op": "box", "from": [14, 14, 2], "to": [17, 17, 8], "material": "metal_dark", "part": "piston" },
+    { "op": "box", "from": [9, 9, 9], "to": [22, 22, 11], "material": "leather_black", "part": "seat" },
+    { "op": "box", "from": [9, 10, 11], "to": [10, 21, 12], "material": "accent_red", "part": "bolster_l" },
+    { "op": "box", "from": [21, 10, 11], "to": [22, 21, 12], "material": "accent_red", "part": "bolster_r" },
+    { "op": "box", "from": [11, 11, 11], "to": [20, 21, 11], "material": "leather_shade", "part": "seat_center" },
+    { "op": "box", "from": [10, 8, 11], "to": [21, 10, 25], "material": "leather_black", "part": "backrest" },
+    { "op": "box", "from": [10, 9, 13], "to": [11, 11, 24], "material": "accent_red", "part": "wing_l" },
+    { "op": "box", "from": [20, 9, 13], "to": [21, 11, 24], "material": "accent_red", "part": "wing_r" },
+    { "op": "box", "from": [12, 10, 14], "to": [19, 10, 23], "material": "leather_shade", "part": "back_pad" },
+    { "op": "box", "from": [13, 10, 22], "to": [18, 11, 24], "material": "accent_bright", "part": "headrest" },
+    { "op": "box", "from": [8, 12, 12], "to": [9, 20, 15], "material": "metal_mid", "part": "arm_l" },
+    { "op": "box", "from": [22, 12, 12], "to": [23, 20, 15], "material": "metal_mid", "part": "arm_r" }
+  ]
+}

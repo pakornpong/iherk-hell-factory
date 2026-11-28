@@ -67,7 +67,7 @@ export function createArchitectMcpServer(opts: ArchitectMcpOptions): McpServer {
 
   const server = new McpServer({
     name: "iherk-hell-factory-architect",
-    version: "0.1.0",
+    version: "1.0.0",
   });
 
   server.tool(

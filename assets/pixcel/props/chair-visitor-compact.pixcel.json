@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "chair-visitor-compact",
+  "category": "furniture",
+  "layer": "object",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [1, 1],
+  "palette": "office-day",
+  "materials": {
+    "chrome": { "color": "#94a3b8", "kind": "metal" },
+    "chrome_dark": { "color": "#475569", "kind": "metal" },
+    "seat_dark": { "color": "#1e293b", "kind": "matte" },
+    "seat_pad": { "color": "#334155", "kind": "matte" }
+  },
+  "ops": [
+    { "op": "box", "from": [10, 10, 0], "to": [11, 21, 1], "material": "chrome_dark", "part": "runner_l" },
+    { "op": "box", "from": [20, 10, 0], "to": [21, 21, 1], "material": "chrome_dark", "part": "runner_r" },
+    { "op": "box", "from": [10, 10, 1], "to": [11, 11, 9], "material": "chrome", "part": "leg_bl" },
+    { "op": "box", "from": [20, 10, 1], "to": [21, 11, 9], "material": "chrome", "part": "leg_br" },
+    { "op": "box", "from": [10, 20, 1], "to": [11, 21, 9], "material": "chrome", "part": "leg_fl" },
+    { "op": "box", "from": [20, 20, 1], "to": [21, 21, 9], "material": "chrome", "part": "leg_fr" },
+    { "op": "box", "from": [10, 10, 9], "to": [21, 21, 11], "material": "seat_dark", "part": "seat" },
+    { "op": "box", "from": [11, 11, 11], "to": [20, 20, 11], "material": "seat_pad", "part": "cushion" },
+    { "op": "box", "from": [11, 9, 11], "to": [12, 10, 16], "material": "chrome", "part": "post_l" },
+    { "op": "box", "from": [19, 9, 11], "to": [20, 10, 16], "material": "chrome", "part": "post_r" },
+    { "op": "box", "from": [10, 9, 15], "to": [21, 11, 21], "material": "seat_dark", "part": "backrest" },
+    { "op": "box", "from": [11, 11, 16], "to": [20, 11, 20], "material": "seat_pad", "part": "back_pad" }
+  ]
+}

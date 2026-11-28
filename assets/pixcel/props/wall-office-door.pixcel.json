@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "wall-office-door",
+  "category": "wall-decor",
+  "layer": "wall-decor",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [1, 1],
+  "palette": "office-day",
+  "materials": {
+    "frame_blue": { "color": "#476b8a", "kind": "metal" },
+    "door_blue": { "color": "#648cae", "kind": "metal" },
+    "door_panel": { "color": "#52789a", "kind": "metal" },
+    "glass_pane": { "color": "#bae6fd", "kind": "glass" },
+    "glass_glint": { "color": "#e0f2fe", "kind": "glass" },
+    "sign_white": { "color": "#f8fafc", "kind": "matte" },
+    "sign_text": { "color": "#334155", "kind": "matte" },
+    "handle_silver": { "color": "#cbd5e1", "kind": "metal" }
+  },
+  "ops": [
+    { "op": "box", "from": [3, 4, 0], "to": [6, 27, 45], "material": "frame_blue", "part": "frame" },
+    { "op": "box", "from": [4, 6, 0], "to": [6, 25, 43], "material": "door_blue", "part": "leaf" },
+    { "op": "box", "from": [5, 8, 22], "to": [6, 23, 40], "material": "glass_pane", "part": "window" },
+    { "op": "box", "from": [6, 9, 36], "to": [6, 13, 39], "material": "glass_glint", "part": "glint" },
+    { "op": "box", "from": [6, 10, 27], "to": [6, 21, 32], "material": "sign_white", "part": "plaque" },
+    { "op": "box", "from": [6, 12, 29], "to": [6, 19, 30], "material": "sign_text", "part": "plaque_text" },
+    { "op": "box", "from": [6, 8, 4], "to": [6, 23, 18], "material": "door_panel", "part": "kick_panel" },
+    { "op": "box", "from": [6, 7, 19], "to": [7, 10, 20], "material": "handle_silver", "part": "handle" },
+    { "op": "box", "from": [6, 7, 17], "to": [7, 8, 21], "material": "handle_silver", "part": "plate" }
+  ]
+}

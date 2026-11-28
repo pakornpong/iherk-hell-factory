@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "printer-copier-black",
+  "category": "tech",
+  "layer": "object",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [1, 1],
+  "palette": "office-day",
+  "materials": {
+    "body_black": { "color": "#1e293b", "kind": "metal" },
+    "body_charcoal": { "color": "#334155", "kind": "metal" },
+    "trim_gray": { "color": "#64748b", "kind": "metal" },
+    "cavity": { "color": "#0f172a", "kind": "matte" },
+    "paper": { "color": "#f8fafc", "kind": "matte" },
+    "led_green": { "color": "#22c55e", "kind": "emissive", "glowRadius": 1, "glowIntensity": 0.5 },
+    "led_amber": { "color": "#f59e0b", "kind": "emissive", "glowRadius": 1, "glowIntensity": 0.45 }
+  },
+  "ops": [
+    { "op": "box", "from": [5, 5, 0], "to": [26, 26, 23], "material": "body_black", "part": "cabinet" },
+    { "op": "box", "from": [6, 26, 2], "to": [25, 27, 7], "material": "body_charcoal", "part": "drawer1" },
+    { "op": "box", "from": [6, 26, 9], "to": [25, 27, 14], "material": "body_charcoal", "part": "drawer2" },
+    { "op": "box", "from": [12, 27, 5], "to": [19, 27, 5], "material": "trim_gray", "part": "handle1" },
+    { "op": "box", "from": [12, 27, 12], "to": [19, 27, 12], "material": "trim_gray", "part": "handle2" },
+    { "op": "box", "from": [7, 22, 16], "to": [24, 27, 20], "material": "cavity", "part": "output_bay" },
+    { "op": "box", "from": [10, 23, 17], "to": [21, 28, 17], "material": "paper", "part": "paper" },
+    { "op": "box", "from": [4, 4, 23], "to": [27, 26, 26], "material": "body_charcoal", "part": "scanner_deck" },
+    { "op": "box", "from": [6, 6, 27], "to": [25, 22, 29], "material": "body_black", "part": "adf_feeder" },
+    { "op": "box", "from": [8, 8, 30], "to": [22, 19, 30], "material": "trim_gray", "part": "adf_tray" },
+    { "op": "box", "from": [19, 26, 23], "to": [26, 28, 25], "material": "trim_gray", "part": "control_panel" },
+    { "op": "voxel", "at": [21, 28, 24], "material": "led_green", "part": "power_led" },
+    { "op": "box", "from": [26, 10, 14], "to": [29, 21, 15], "material": "trim_gray", "part": "side_tray" }
+  ],
+  "frames": [
+    { "name": "idle_0", "durationMs": 850, "ops": [{ "op": "voxel", "at": [24, 28, 24], "material": "led_amber" }] },
+    { "name": "idle_1", "durationMs": 850, "ops": [{ "op": "voxel", "at": [24, 28, 24], "material": "body_black" }] }
+  ]
+}

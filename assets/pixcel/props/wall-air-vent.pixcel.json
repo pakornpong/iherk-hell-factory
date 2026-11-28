@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "wall-air-vent",
+  "category": "wall-decor",
+  "layer": "wall-decor",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [1, 1],
+  "palette": "office-day",
+  "materials": {
+    "frame_light": { "color": "#cbd5e1", "kind": "metal" },
+    "frame_mid": { "color": "#94a3b8", "kind": "metal" },
+    "louver_dark": { "color": "#334155", "kind": "metal" },
+    "cavity": { "color": "#1e293b", "kind": "matte" }
+  },
+  "ops": [
+    { "op": "box", "from": [3, 4, 32], "to": [6, 27, 43], "material": "frame_mid", "part": "casing" },
+    { "op": "box", "from": [6, 4, 32], "to": [6, 27, 43], "material": "frame_light", "part": "bezel" },
+    { "op": "box", "from": [5, 6, 34], "to": [6, 25, 41], "material": "cavity", "part": "recess" },
+    { "op": "box", "from": [6, 6, 40], "to": [6, 25, 40], "material": "louver_dark", "part": "slat1" },
+    { "op": "box", "from": [6, 6, 38], "to": [6, 25, 38], "material": "louver_dark", "part": "slat2" },
+    { "op": "box", "from": [6, 6, 36], "to": [6, 25, 36], "material": "louver_dark", "part": "slat3" },
+    { "op": "box", "from": [6, 6, 34], "to": [6, 25, 34], "material": "louver_dark", "part": "slat4" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "wall-sign-firstaid",
+  "category": "wall-decor",
+  "layer": "wall-decor",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [1, 1],
+  "palette": "office-day",
+  "materials": {
+    "sign_red": { "color": "#dc2626", "kind": "matte" },
+    "sign_border": { "color": "#991b1b", "kind": "matte" },
+    "cross_white": { "color": "#f8fafc", "kind": "matte" }
+  },
+  "ops": [
+    { "op": "box", "from": [4, 10, 26], "to": [5, 21, 37], "material": "sign_border", "part": "back" },
+    { "op": "box", "from": [5, 11, 27], "to": [5, 20, 36], "material": "sign_red", "part": "plate" },
+    { "op": "box", "from": [5, 14, 28], "to": [5, 17, 35], "material": "cross_white", "part": "cross_v" },
+    { "op": "box", "from": [5, 12, 30], "to": [5, 19, 33], "material": "cross_white", "part": "cross_h" }
+  ]
+}

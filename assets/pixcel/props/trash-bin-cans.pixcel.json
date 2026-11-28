@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "trash-bin-cans",
+  "category": "decor",
+  "layer": "object",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [1, 1],
+  "palette": "office-day",
+  "materials": {
+    "bin_dark": { "color": "#475569", "kind": "metal" },
+    "bin_rim": { "color": "#94a3b8", "kind": "metal" },
+    "can_red": { "color": "#dc2626", "kind": "metal" },
+    "can_blue": { "color": "#2563eb", "kind": "metal" },
+    "can_silver": { "color": "#cbd5e1", "kind": "metal" },
+    "paper_white": { "color": "#f8fafc", "kind": "matte" }
+  },
+  "ops": [
+    { "op": "box", "from": [12, 11, 0], "to": [22, 21, 12], "material": "bin_dark", "part": "bin" },
+    { "op": "box", "from": [11, 10, 11], "to": [23, 22, 13], "material": "bin_rim", "part": "rim" },
+    { "op": "box", "from": [13, 13, 13], "to": [15, 15, 17], "material": "can_red", "part": "can1" },
+    { "op": "box", "from": [13, 13, 17], "to": [15, 15, 17], "material": "can_silver", "part": "can1_top" },
+    { "op": "box", "from": [17, 12, 13], "to": [19, 14, 18], "material": "can_silver", "part": "can2" },
+    { "op": "box", "from": [18, 16, 13], "to": [21, 19, 16], "material": "can_blue", "part": "can3" },
+    { "op": "box", "from": [14, 17, 13], "to": [17, 20, 16], "material": "can_red", "part": "can4" },
+    { "op": "box", "from": [16, 14, 13], "to": [18, 17, 15], "material": "paper_white", "part": "paper" },
+    { "op": "box", "from": [6, 19, 0], "to": [8, 21, 4], "material": "can_red", "part": "spill_can" },
+    { "op": "box", "from": [6, 19, 4], "to": [8, 21, 4], "material": "can_silver", "part": "spill_top" }
+  ]
+}

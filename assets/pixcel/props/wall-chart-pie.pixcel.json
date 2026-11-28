@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "wall-chart-pie",
+  "category": "wall-decor",
+  "layer": "wall-decor",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [1, 1],
+  "palette": "office-day",
+  "materials": {
+    "paper_white": { "color": "#f8fafc", "kind": "matte" },
+    "border_gray": { "color": "#94a3b8", "kind": "matte" },
+    "slice_orange": { "color": "#f59e0b", "kind": "matte" },
+    "slice_blue": { "color": "#3b82f6", "kind": "matte" },
+    "slice_teal": { "color": "#14b8a6", "kind": "matte" },
+    "text_gray": { "color": "#64748b", "kind": "matte" }
+  },
+  "ops": [
+    { "op": "box", "from": [4, 7, 23], "to": [5, 24, 40], "material": "border_gray", "part": "border" },
+    { "op": "box", "from": [5, 8, 24], "to": [5, 23, 39], "material": "paper_white", "part": "sheet" },
+    { "op": "box", "from": [5, 10, 36], "to": [5, 21, 37], "material": "slice_orange", "part": "bar_top" },
+    { "op": "box", "from": [5, 10, 34], "to": [5, 18, 34], "material": "text_gray", "part": "line1" },
+    { "op": "box", "from": [5, 10, 32], "to": [5, 16, 32], "material": "text_gray", "part": "line2" },
+    { "op": "box", "from": [5, 13, 25], "to": [5, 19, 30], "material": "slice_orange", "part": "pie_a" },
+    { "op": "box", "from": [5, 17, 26], "to": [5, 21, 30], "material": "slice_blue", "part": "pie_b" },
+    { "op": "box", "from": [5, 14, 25], "to": [5, 17, 27], "material": "slice_teal", "part": "pie_c" }
+  ]
+}

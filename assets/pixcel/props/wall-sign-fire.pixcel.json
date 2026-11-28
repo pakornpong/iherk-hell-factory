@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "wall-sign-fire",
+  "category": "wall-decor",
+  "layer": "wall-decor",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [1, 1],
+  "palette": "office-day",
+  "materials": {
+    "sign_red": { "color": "#dc2626", "kind": "matte" },
+    "sign_border": { "color": "#991b1b", "kind": "matte" },
+    "icon_white": { "color": "#f8fafc", "kind": "matte" }
+  },
+  "ops": [
+    { "op": "box", "from": [4, 10, 24], "to": [5, 20, 35], "material": "sign_border", "part": "back" },
+    { "op": "box", "from": [5, 11, 25], "to": [5, 19, 34], "material": "sign_red", "part": "plate" },
+    { "op": "box", "from": [5, 14, 26], "to": [5, 16, 31], "material": "icon_white", "part": "tank" },
+    { "op": "box", "from": [5, 14, 32], "to": [5, 17, 33], "material": "icon_white", "part": "nozzle" },
+    { "op": "voxel", "at": [5, 12, 31], "material": "icon_white", "part": "hose" },
+    { "op": "voxel", "at": [5, 12, 30], "material": "icon_white", "part": "hose" }
+  ]
+}

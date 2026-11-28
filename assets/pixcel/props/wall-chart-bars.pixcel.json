@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "wall-chart-bars",
+  "category": "wall-decor",
+  "layer": "wall-decor",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [1, 1],
+  "palette": "office-day",
+  "materials": {
+    "frame_gray": { "color": "#475569", "kind": "metal" },
+    "screen_dark": { "color": "#1e293b", "kind": "matte" },
+    "grid_line": { "color": "#334155", "kind": "matte" },
+    "bar_red": { "color": "#ef4444", "kind": "emissive", "glowRadius": 1, "glowIntensity": 0.35 },
+    "bar_amber": { "color": "#f59e0b", "kind": "emissive", "glowRadius": 1, "glowIntensity": 0.35 },
+    "bar_green": { "color": "#22c55e", "kind": "emissive", "glowRadius": 1, "glowIntensity": 0.35 },
+    "bar_cyan": { "color": "#38bdf8", "kind": "emissive", "glowRadius": 1, "glowIntensity": 0.35 }
+  },
+  "ops": [
+    { "op": "box", "from": [4, 5, 22], "to": [5, 26, 36], "material": "frame_gray", "part": "frame" },
+    { "op": "box", "from": [5, 6, 23], "to": [5, 25, 35], "material": "screen_dark", "part": "bg" },
+    { "op": "box", "from": [5, 7, 24], "to": [5, 24, 24], "material": "grid_line", "part": "axis" },
+    { "op": "box", "from": [5, 8, 25], "to": [5, 10, 29], "material": "bar_red", "part": "b1" },
+    { "op": "box", "from": [5, 12, 25], "to": [5, 14, 33], "material": "bar_amber", "part": "b2" },
+    { "op": "box", "from": [5, 16, 25], "to": [5, 18, 31], "material": "bar_green", "part": "b3" },
+    { "op": "box", "from": [5, 20, 25], "to": [5, 22, 34], "material": "bar_cyan", "part": "b4" }
+  ]
+}
