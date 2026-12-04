@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "id": "cozy-studio-window-planter",
+  "category": "decor",
+  "layer": "object",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [
+    1,
+    1
+  ],
+  "palette": "office-night",
+  "materials": {
+    "darkOak": {
+      "color": "#734a35",
+      "kind": "wood"
+    },
+    "leaf": {
+      "color": "#6f8b53",
+      "kind": "matte"
+    },
+    "leafDark": {
+      "color": "#405d44",
+      "kind": "matte"
+    },
+    "leafLight": {
+      "color": "#9db66a",
+      "kind": "matte"
+    },
+    "russet": {
+      "color": "#b5664b",
+      "kind": "matte"
+    },
+    "russetLight": {
+      "color": "#d78767",
+      "kind": "matte"
+    },
+    "soil": {
+      "color": "#5b4132",
+      "kind": "matte"
+    },
+    "stem": {
+      "color": "#536644",
+      "kind": "matte"
+    }
+  },
+  "ops": [
+    {
+      "op": "box",
+      "from": [
+        7,
+        10,
+        0
+      ],
+      "to": [
+        24,
+        22,
+        1
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "box",
+      "from": [
+        6,
+        9,
+        2
+      ],
+      "to": [
+        25,
+        23,
+        8
+      ],
+      "material": "russet"
+    },
+    {
+      "op": "box",
+      "from": [
+        5,
+        8,
+        8
+      ],
+      "to": [
+        26,
+        24,
+        9
+      ],
+      "material": "russetLight"
+    },
+    {
+      "op": "box",
+      "from": [
+        7,
+        10,
+        9
+      ],
+      "to": [
+        24,
+        22,
+        9
+      ],
+      "material": "soil"
+    },
+    {
+      "op": "line",
+      "from": [
+        10,
+        17,
+        9
+      ],
+      "to": [
+        8,
+        18,
+        27
+      ],
+      "material": "stem"
+    },
+    {
+      "op": "line",
+      "from": [
+        17,
+        15,
+        9
+      ],
+      "to": [
+        19,
+        11,
+        32
+      ],
+      "material": "stem"
+    },
+    {
+      "op": "line",
+      "from": [
+        22,
+        20,
+        9
+      ],
+      "to": [
+        24,
+        20,
+        24
+      ],
+      "material": "stem"
+    },
+    {
+      "op": "line",
+      "from": [
+        9,
+        18,
+        20
+      ],
+      "to": [
+        6,
+        20,
+        25
+      ],
+      "material": "leafDark"
+    },
+    {
+      "op": "line",
+      "from": [
+        10,
+        17,
+        17
+      ],
+      "to": [
+        14,
+        19,
+        23
+      ],
+      "material": "leaf"
+    },
+    {
+      "op": "line",
+      "from": [
+        18,
+        13,
+        24
+      ],
+      "to": [
+        13,
+        12,
+        29
+      ],
+      "material": "leaf"
+    },
+    {
+      "op": "line",
+      "from": [
+        19,
+        13,
+        26
+      ],
+      "to": [
+        24,
+        10,
+        31
+      ],
+      "material": "leafLight"
+    },
+    {
+      "op": "line",
+      "from": [
+        22,
+        20,
+        17
+      ],
+      "to": [
+        26,
+        23,
+        23
+      ],
+      "material": "leafDark"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        7,
+        20
+      ],
+      "zFrom": 23,
+      "zTo": 24,
+      "radius": 2,
+      "material": "leafDark"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        13,
+        19
+      ],
+      "zFrom": 21,
+      "zTo": 22,
+      "radius": 2,
+      "material": "leaf"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        13,
+        12
+      ],
+      "zFrom": 28,
+      "zTo": 29,
+      "radius": 2,
+      "material": "leaf"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        24,
+        10
+      ],
+      "zFrom": 30,
+      "zTo": 31,
+      "radius": 2,
+      "material": "leafLight"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        26,
+        23
+      ],
+      "zFrom": 21,
+      "zTo": 22,
+      "radius": 2,
+      "material": "leafDark"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        8,
+        18
+      ],
+      "zFrom": 26,
+      "zTo": 28,
+      "radius": 2,
+      "material": "leafLight"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        19,
+        11
+      ],
+      "zFrom": 30,
+      "zTo": 32,
+      "radius": 2,
+      "material": "leaf"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        24,
+        20
+      ],
+      "zFrom": 23,
+      "zTo": 25,
+      "radius": 2,
+      "material": "leaf"
+    }
+  ]
+}

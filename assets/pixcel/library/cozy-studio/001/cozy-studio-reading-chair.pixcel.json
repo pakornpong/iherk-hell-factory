@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "id": "cozy-studio-reading-chair",
+  "category": "furniture",
+  "layer": "object",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [
+    1,
+    1
+  ],
+  "palette": "office-night",
+  "materials": {
+    "darkOak": {
+      "color": "#734a35",
+      "kind": "wood"
+    },
+    "oak": {
+      "color": "#bb8759",
+      "kind": "wood"
+    },
+    "russet": {
+      "color": "#b5664b",
+      "kind": "matte"
+    },
+    "russetLight": {
+      "color": "#d78767",
+      "kind": "matte"
+    }
+  },
+  "ops": [
+    {
+      "op": "line",
+      "from": [
+        6,
+        7,
+        0
+      ],
+      "to": [
+        7,
+        8,
+        13
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "line",
+      "from": [
+        6,
+        24,
+        0
+      ],
+      "to": [
+        7,
+        23,
+        13
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "line",
+      "from": [
+        25,
+        7,
+        0
+      ],
+      "to": [
+        24,
+        8,
+        13
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "line",
+      "from": [
+        25,
+        24,
+        0
+      ],
+      "to": [
+        24,
+        23,
+        13
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "box",
+      "from": [
+        6,
+        7,
+        12
+      ],
+      "to": [
+        25,
+        24,
+        14
+      ],
+      "material": "oak"
+    },
+    {
+      "op": "box",
+      "from": [
+        8,
+        9,
+        15
+      ],
+      "to": [
+        23,
+        23,
+        17
+      ],
+      "material": "russet"
+    },
+    {
+      "op": "box",
+      "from": [
+        9,
+        10,
+        17
+      ],
+      "to": [
+        22,
+        22,
+        17
+      ],
+      "material": "russetLight"
+    },
+    {
+      "op": "line",
+      "from": [
+        7,
+        8,
+        14
+      ],
+      "to": [
+        7,
+        6,
+        32
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "line",
+      "from": [
+        24,
+        8,
+        14
+      ],
+      "to": [
+        24,
+        6,
+        32
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "box",
+      "from": [
+        7,
+        6,
+        27
+      ],
+      "to": [
+        24,
+        8,
+        32
+      ],
+      "material": "oak"
+    },
+    {
+      "op": "box",
+      "from": [
+        9,
+        8,
+        23
+      ],
+      "to": [
+        22,
+        10,
+        29
+      ],
+      "material": "russet"
+    },
+    {
+      "op": "box",
+      "from": [
+        10,
+        10,
+        24
+      ],
+      "to": [
+        21,
+        10,
+        28
+      ],
+      "material": "russetLight"
+    }
+  ]
+}

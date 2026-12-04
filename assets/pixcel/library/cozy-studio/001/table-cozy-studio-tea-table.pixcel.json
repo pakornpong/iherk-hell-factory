@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "table-cozy-studio-tea-table",
+  "category": "furniture",
+  "layer": "object",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [
+    1,
+    1
+  ],
+  "palette": "office-night",
+  "materials": {
+    "darkOak": {
+      "color": "#734a35",
+      "kind": "wood"
+    },
+    "grain": {
+      "color": "#a5683f",
+      "kind": "wood"
+    },
+    "oak": {
+      "color": "#bb8759",
+      "kind": "wood"
+    },
+    "plankGold": {
+      "color": "#d49a60",
+      "kind": "wood"
+    }
+  },
+  "ops": [
+    {
+      "op": "line",
+      "from": [
+        5,
+        7,
+        0
+      ],
+      "to": [
+        6,
+        8,
+        14
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "line",
+      "from": [
+        5,
+        24,
+        0
+      ],
+      "to": [
+        6,
+        23,
+        14
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "line",
+      "from": [
+        26,
+        7,
+        0
+      ],
+      "to": [
+        25,
+        8,
+        14
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "line",
+      "from": [
+        26,
+        24,
+        0
+      ],
+      "to": [
+        25,
+        23,
+        14
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "box",
+      "from": [
+        5,
+        7,
+        13
+      ],
+      "to": [
+        26,
+        24,
+        14
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "box",
+      "from": [
+        4,
+        6,
+        15
+      ],
+      "to": [
+        27,
+        25,
+        16
+      ],
+      "material": "oak"
+    },
+    {
+      "op": "box",
+      "from": [
+        5,
+        5,
+        15
+      ],
+      "to": [
+        26,
+        26,
+        16
+      ],
+      "material": "oak"
+    },
+    {
+      "op": "line",
+      "from": [
+        8,
+        9,
+        16
+      ],
+      "to": [
+        19,
+        9,
+        16
+      ],
+      "material": "grain"
+    },
+    {
+      "op": "line",
+      "from": [
+        11,
+        22,
+        16
+      ],
+      "to": [
+        24,
+        22,
+        16
+      ],
+      "material": "plankGold"
+    },
+    {
+      "op": "box",
+      "from": [
+        12,
+        25,
+        15
+      ],
+      "to": [
+        19,
+        26,
+        15
+      ],
+      "material": "darkOak"
+    }
+  ]
+}

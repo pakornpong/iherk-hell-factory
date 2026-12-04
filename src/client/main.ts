@@ -220,8 +220,22 @@ async function bootstrap(): Promise<void> {
     }
   });
 
+  let panToolActive = false;
+  let spacePan = false;
+  const panButton = document.getElementById("decorate-pan") as HTMLButtonElement;
+  const updatePanControls = () => {
+    canvas.classList.toggle("camera-pan", decorate.active && (panToolActive || spacePan));
+    panButton.classList.toggle("active", panToolActive);
+    panButton.setAttribute("aria-pressed", String(panToolActive));
+  };
+
   const refreshHud = () => {
     if (!snapshot) return;
+    if (!decorate.active) {
+      panToolActive = false;
+      spacePan = false;
+      updatePanControls();
+    }
     hud.renderHud(snapshot, catalog, selectedEmployeeId, camera.zoom, layerState, atlas, zoneEditorState);
     refreshSeatOwner(snapshot);
   };
@@ -229,6 +243,7 @@ async function bootstrap(): Promise<void> {
   const rotateView = (turn: -1 | 1) => {
     if (!snapshot) return;
     camera.rotate(turn, canvas.width, canvas.height);
+    document.getElementById("decorate-view")!.textContent = `${camera.view.turns * 90}°`;
     renderer.lastHitBoxes = [];
     hoverTile = null;
     lastDrawTs = -Infinity;
@@ -517,6 +532,21 @@ async function bootstrap(): Promise<void> {
     },
   });
 
+  panButton.addEventListener("click", () => {
+    panToolActive = !panToolActive;
+    updatePanControls();
+  });
+  document.getElementById("decorate-zoom-out")?.addEventListener("click", () => {
+    camera.setZoom(camera.zoom - 1, canvas.width / 2, canvas.height / 2);
+    refreshHud();
+  });
+  document.getElementById("decorate-zoom-in")?.addEventListener("click", () => {
+    camera.setZoom(camera.zoom + 1, canvas.width / 2, canvas.height / 2);
+    refreshHud();
+  });
+  document.getElementById("decorate-view-left")?.addEventListener("click", () => rotateView(-1));
+  document.getElementById("decorate-view-right")?.addEventListener("click", () => rotateView(1));
+
   const loadCatalog = async () => {
     const res = await fetch("/api/catalog");
     if (res.ok) {
@@ -640,6 +670,8 @@ async function bootstrap(): Promise<void> {
 
   // Mouse pan, tile picking, click selection & decorate placement
   let dragging = false;
+  let dragPointerId: number | null = null;
+  let panGesture = false;
   let furniturePointer: [number, number] | null = null;
 
   const furnitureAt = (sx: number, sy: number, boxes: typeof renderer.lastHitBoxes, useSprite: boolean, matchesItem: (item: WorldFurnitureInstance) => boolean = () => true) => {
@@ -679,22 +711,38 @@ async function bootstrap(): Promise<void> {
     return { ...hit, ...wallMountPose(mount, asset, position), valid: fits && !overlaps };
   };
 
-  canvas.addEventListener("mouseleave", () => { furniturePointer = null; });
-  window.addEventListener("blur", () => { furniturePointer = null; });
+  canvas.addEventListener("pointerleave", () => { furniturePointer = null; });
+  window.addEventListener("blur", () => {
+    furniturePointer = null;
+    dragging = false;
+    dragPointerId = null;
+    spacePan = false;
+    updatePanControls();
+  });
+  window.addEventListener("pointercancel", (ev) => {
+    if (dragPointerId !== ev.pointerId) return;
+    dragging = false;
+    dragPointerId = null;
+    furniturePointer = null;
+  });
 
   let movedPx = 0;
   let lastX = 0;
   let lastY = 0;
 
-  canvas.addEventListener("mousedown", (ev) => {
-    if (ev.button !== 0) return;
+  canvas.addEventListener("pointerdown", (ev) => {
+    if (ev.button !== 0 || !ev.isPrimary || dragging) return;
+    if (decorate.active) canvas.focus({ preventScroll: true });
     dragging = true;
+    dragPointerId = ev.pointerId;
+    panGesture = decorate.active && (spacePan || panToolActive);
     movedPx = 0;
     lastX = ev.clientX;
     lastY = ev.clientY;
   });
 
-  window.addEventListener("mousemove", (ev) => {
+  window.addEventListener("pointermove", (ev) => {
+    if (!ev.isPrimary || (dragging && ev.pointerId !== dragPointerId)) return;
     const rect = canvas.getBoundingClientRect();
     const sx = ev.clientX - rect.left;
     const sy = ev.clientY - rect.top;
@@ -709,15 +757,17 @@ async function bootstrap(): Promise<void> {
     movedPx += Math.hypot(dx, dy);
     lastX = ev.clientX;
     lastY = ev.clientY;
-    if (movedPx > 4) {
+    if (panGesture || movedPx > 4) {
       camera.panBy(dx, dy);
     }
   });
 
-  window.addEventListener("mouseup", (ev) => {
-    if (!dragging) return;
+  window.addEventListener("pointerup", (ev) => {
+    if (!dragging || ev.pointerId !== dragPointerId) return;
     dragging = false;
-    if (movedPx > 5 || !snapshot) return;
+    dragPointerId = null;
+    if (panGesture || movedPx > 4 || !snapshot ||
+      document.elementFromPoint(ev.clientX, ev.clientY) !== canvas) return;
 
     const rect = canvas.getBoundingClientRect();
     const sx = ev.clientX - rect.left;
@@ -987,8 +1037,21 @@ async function bootstrap(): Promise<void> {
   );
 
   // Keyboard shortcuts
+  window.addEventListener("keyup", (ev) => {
+    if (ev.code !== "Space" || !spacePan) return;
+    spacePan = false;
+    updatePanControls();
+  });
   window.addEventListener("keydown", (ev) => {
     if (ev.target instanceof HTMLElement && ev.target.closest("input, textarea, select, [contenteditable]")) return;
+    if (ev.code === "Space" && decorate.active && !ev.metaKey && !ev.ctrlKey && !ev.altKey) {
+      if (ev.target instanceof HTMLElement && ev.target.closest("button, a[href], summary, [role=button]")) return;
+      ev.preventDefault();
+      spacePan = true;
+      if (dragging) panGesture = true;
+      updatePanControls();
+      return;
+    }
     if ((ev.key === "[" || ev.key === "]") && !ev.metaKey && !ev.ctrlKey && !ev.altKey && !ev.shiftKey) {
       if (!ev.repeat) rotateView(ev.key === "[" ? -1 : 1);
       return;
@@ -1012,7 +1075,8 @@ async function bootstrap(): Promise<void> {
         decorate.nudgeMove(x - originX, y - originY, visualOrigin);
         return;
       }
-      if (ev.key === "Enter" && picked.keyboardTarget) {
+      if (ev.key === "Enter" && picked.keyboardTarget &&
+        !(ev.target instanceof HTMLElement && ev.target.closest("button, a[href], summary, [role=button]"))) {
         ev.preventDefault();
         if (!ev.repeat) {
           void decorate.handleTileClick(...picked.keyboardTarget)
@@ -1100,7 +1164,8 @@ async function bootstrap(): Promise<void> {
     lastDrawTs = now;
 
     let ghost = null;
-    if (decorate.active && decorate.isFloorPainting() && hoverTile) {
+    const cameraPanning = panToolActive || spacePan || (dragging && panGesture);
+    if (decorate.active && !cameraPanning && decorate.isFloorPainting() && hoverTile) {
       const [tx, ty] = hoverTile;
       const inCampus =
         tx >= 0 && ty >= 0 && tx < snapshot.campus.widthTiles && ty < snapshot.campus.depthTiles;
@@ -1125,7 +1190,7 @@ async function bootstrap(): Promise<void> {
         : null;
       const placementTile = decorate.movingItem?.keyboardTarget ?? pointerTarget;
       const ghostAsset = ghostAssetId ? catalogById.get(ghostAssetId) : undefined;
-      if (decorate.active && ghostAssetId && isMountedAsset(ghostAsset)) {
+      if (decorate.active && !cameraPanning && ghostAssetId && isMountedAsset(ghostAsset)) {
         const target = furniturePointer ? wallMountAt(...furniturePointer, ghostAsset) : undefined;
         if (target) {
           ghost = {
@@ -1134,7 +1199,7 @@ async function bootstrap(): Promise<void> {
             valid: target.valid,
           };
         }
-      } else if (decorate.active && ghostAssetId && placementTile) {
+      } else if (decorate.active && !cameraPanning && ghostAssetId && placementTile) {
         const [tx, ty] = placementTile;
         const zone =
           snapshot.campus.zones.find(
@@ -1318,7 +1383,7 @@ async function bootstrap(): Promise<void> {
 
     const pointer = furniturePointer;
     const selectingSeat = decorate.active && decorate.tool === "owner";
-    const highlightTool = decorate.active && !zoneEditorState.active && !dragging && !decorate.isFloorPainting()
+    const highlightTool = decorate.active && !cameraPanning && !zoneEditorState.active && !dragging && !decorate.isFloorPainting()
       ? decorate.tool === "erase" ? "erase" : decorate.tool === "move" && !decorate.movingItem ? "move" : null
       : null;
 

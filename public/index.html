@@ -8,7 +8,7 @@
     <!--UI_SESSION-->
   </head>
   <body>
-    <canvas id="office-canvas"></canvas>
+    <canvas id="office-canvas" tabindex="0" aria-label="แผนผัง Hell Factory"></canvas>
 
     <header class="topbar">
       <div class="brand">
@@ -27,7 +27,7 @@
           <button id="rotate-view-left" type="button" title="Rotate view 90° left ([)" aria-label="Rotate view 90° left" aria-keyshortcuts="[">↶</button>
           <button id="rotate-view-right" type="button" title="Rotate view 90° right (])" aria-label="Rotate view 90° right" aria-keyshortcuts="]">↷</button>
         </div>
-        <button id="btn-decorate">🪑 Decorate</button>
+        <button id="btn-decorate" aria-controls="decorate-panel" aria-pressed="false">🪑 Decorate</button>
         <button id="btn-shrink-floor" title="Shrink open floor (−6×6 tiles)">📐 −Floor</button>
         <button id="btn-expand-floor" title="Expand open floor (+6×6 tiles)">📐 +Floor</button>
         <button id="btn-zones" title="Resize floor & define custom zones (Z)">🏷️ Zones</button>
@@ -71,18 +71,20 @@
       </div>
     </aside>
 
-    <aside id="decorate-panel" class="decorate-panel hidden">
+    <aside id="decorate-panel" class="decorate-panel hidden" aria-labelledby="decorate-title">
       <div class="sidebar-header">
-        <span>DECORATE MODE</span>
-        <span class="hint">R: rotate · Esc: exit</span>
+        <span id="decorate-title">DECORATE MODE</span>
+        <button id="btn-close-decorate" type="button" aria-label="ออกจากโหมดตกแต่ง">×</button>
       </div>
-      <div class="decorate-controls">
-        <button id="btn-rotate">↻ SE</button>
-        <button id="btn-move">✋ Move</button>
-        <button id="btn-erase">🧹 Erase</button>
-        <button id="btn-undo" disabled>↶ Undo</button>
-        <button id="btn-redo" disabled>↷ Redo</button>
-        <button id="btn-seat-owner" type="button" aria-pressed="false">👤 เจ้าของเก้าอี้</button>
+      <div id="catalog-filters" class="catalog-filters" role="group" aria-label="หมวดแค็ตตาล็อก"></div>
+      <input id="catalog-search" type="search" aria-label="ค้นหา asset" placeholder="ค้นหาชื่อ หมวด หรือแท็ก…" />
+      <div class="catalog-refinements">
+        <select id="catalog-subcategory" aria-label="กรองตามหมวด">
+          <option value="">ทุกหมวด</option>
+        </select>
+        <select id="catalog-tag" aria-label="กรองตามแท็ก">
+          <option value="">ทุกแท็ก</option>
+        </select>
       </div>
       <div id="seat-owner-panel" class="layer-section hidden">
         <label for="seat-owner-select" id="seat-owner-target" class="layer-note">คลิกเก้าอี้สำนักงานบนแผนที่</label>
@@ -95,18 +97,31 @@
         <button class="floor-brush-btn" data-size="3">3×3</button>
         <button id="btn-floor-reset" class="floor-brush-btn" title="Restore default floor tile">↺ Default</button>
       </div>
-      <input id="catalog-search" type="search" aria-label="ค้นหา asset" placeholder="ค้นหาชื่อ หมวด หรือแท็ก…" />
-      <div id="catalog-filters" class="catalog-filters"></div>
-      <div class="catalog-refinements">
-        <select id="catalog-subcategory" aria-label="กรองตามหมวด">
-          <option value="">ทุกหมวด</option>
-        </select>
-        <select id="catalog-tag" aria-label="กรองตามแท็ก">
-          <option value="">ทุกแท็ก</option>
-        </select>
-      </div>
       <div id="catalog-list" class="catalog-list"></div>
     </aside>
+
+    <section id="decorate-tools" class="decorate-tools hidden" aria-label="เครื่องมือตกแต่งและกล้อง">
+      <div class="decorate-controls" role="group" aria-label="เครื่องมือแก้ไขวัตถุ">
+        <button id="btn-rotate" title="หมุนวัตถุ (R)">↻ SE</button>
+        <button id="btn-move" aria-pressed="false" title="ย้ายวัตถุบนผัง">✋ Move</button>
+        <button id="btn-erase" aria-pressed="false">🧹 Erase</button>
+        <button id="btn-undo" disabled>↶ Undo</button>
+        <button id="btn-redo" disabled>↷ Redo</button>
+        <button id="btn-seat-owner" type="button" aria-pressed="false">👤 เจ้าของเก้าอี้</button>
+      </div>
+      <div class="decorate-camera" role="group" aria-label="กล้อง">
+        <button id="decorate-zoom-out" type="button" aria-label="ซูมออก" title="ซูมออก">−</button>
+        <output id="decorate-zoom" aria-label="ระดับซูม">2×</output>
+        <button id="decorate-zoom-in" type="button" aria-label="ซูมเข้า" title="ซูมเข้า">+</button>
+        <button id="decorate-pan" type="button" aria-pressed="false" title="กด Space ค้างแล้วลากเพื่อแพนกล้อง">Pan</button>
+      </div>
+      <div class="decorate-camera decorate-view" role="group" aria-label="หมุนมุมมองสี่ทิศ">
+        <button id="decorate-view-left" type="button" aria-label="หมุนมุมมองซ้าย 90 องศา" aria-keyshortcuts="[" title="หมุนมุมมองซ้าย ([)">↶</button>
+        <output id="decorate-view" aria-label="องศามุมมอง">0°</output>
+        <button id="decorate-view-right" type="button" aria-label="หมุนมุมมองขวา 90 องศา" aria-keyshortcuts="]" title="หมุนมุมมองขวา (])">↷</button>
+      </div>
+      <p class="hint" id="decorate-hint">R: หมุน · Space + ลาก: แพน · Esc: ออก</p>
+    </section>
 
     <aside id="zone-panel" class="zone-panel hidden">
       <div class="sidebar-header">

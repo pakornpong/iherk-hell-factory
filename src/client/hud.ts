@@ -134,6 +134,9 @@ function agentStatusColor(emp: EmployeeRecord): string {
   }
 }
 
+const CATALOG_THUMBNAIL_SIZE = 52;
+const COZY_STUDIO_TAG = "cozy-studio";
+
 export class OfficeHud {
   private baySearch = "";
   private catalogSearch = "";
@@ -208,6 +211,12 @@ export class OfficeHud {
         this.cb.onToggleZonePanel?.(false);
       }
       this.cb.onDecorateChanged();
+    });
+
+    document.getElementById("btn-close-decorate")?.addEventListener("click", () => {
+      this.decorate.setActive(false);
+      this.cb.onDecorateChanged();
+      btnDecorate.focus();
     });
 
     document.getElementById("btn-shrink-floor")?.addEventListener("click", () => {
@@ -456,6 +465,8 @@ export class OfficeHud {
 
     const btnDecorate = document.getElementById("btn-decorate") as HTMLButtonElement;
     btnDecorate.classList.toggle("active", this.decorate.active);
+    btnDecorate.setAttribute("aria-pressed", String(this.decorate.active));
+    document.body.classList.toggle("is-decorating", this.decorate.active);
 
     const layerMode: LayerOverlayMode = layerState?.mode ?? "off";
     const layerBrush: LayerBrush = layerState?.brush ?? "inspect";
@@ -501,13 +512,18 @@ export class OfficeHud {
 
     const decoratePanel = document.getElementById("decorate-panel")!;
     decoratePanel.classList.toggle("hidden", !this.decorate.active);
+    document.getElementById("decorate-tools")?.classList.toggle("hidden", !this.decorate.active);
+    document.getElementById("decorate-zoom")!.textContent = `${currentZoom}×`;
+    (document.getElementById("decorate-zoom-out") as HTMLButtonElement).disabled = currentZoom === 1;
+    (document.getElementById("decorate-zoom-in") as HTMLButtonElement).disabled = currentZoom === 4;
     document.getElementById("btn-rotate")!.textContent = `↻ ${this.decorate.direction.toUpperCase()}`;
     const btnMoveEl = document.getElementById("btn-move");
     if (btnMoveEl) {
       btnMoveEl.classList.toggle("active", this.decorate.tool === "move");
+      btnMoveEl.setAttribute("aria-pressed", String(this.decorate.tool === "move"));
       btnMoveEl.textContent = this.decorate.movingItem ? "✋ Drop…" : "✋ Move";
     }
-    const hintEl = decoratePanel.querySelector<HTMLElement>(".hint");
+    const hintEl = document.getElementById("decorate-hint");
     if (hintEl) {
       hintEl.textContent = this.decorate.movingItem
         ? `Moving ${this.decorate.movingItem.item.assetId} · R: rotate · Esc: cancel`
@@ -515,7 +531,7 @@ export class OfficeHud {
           ? this.decorate.floorResetMode
             ? `Reset Floor (${this.decorate.floorBrushSize}×${this.decorate.floorBrushSize}) · Esc: exit`
             : `Paint Floor (${this.decorate.floorBrushSize}×${this.decorate.floorBrushSize}) · Esc: exit`
-          : "R: rotate · Esc: exit";
+          : "R: หมุน · Space + ลาก: แพน · Esc: ออก";
     }
     const floorBrushBar = document.getElementById("floor-brush-bar");
     if (floorBrushBar) {
@@ -648,7 +664,9 @@ export class OfficeHud {
         customJumpEl.appendChild(chip);
       }
     }
-    document.getElementById("btn-erase")!.classList.toggle("active", this.decorate.tool === "erase");
+    const btnErase = document.getElementById("btn-erase")!;
+    btnErase.classList.toggle("active", this.decorate.tool === "erase");
+    btnErase.setAttribute("aria-pressed", String(this.decorate.tool === "erase"));
     (document.getElementById("btn-undo") as HTMLButtonElement).disabled = !this.decorate.canUndo();
     (document.getElementById("btn-redo") as HTMLButtonElement).disabled = !this.decorate.canRedo();
 
@@ -720,6 +738,7 @@ export class OfficeHud {
 
       const categoryLabels: Record<string, string> = {
         all: "All",
+        [COZY_STUDIO_TAG]: "Cozy Studio",
         library: "Pixcel Library",
         floor: "🎨 Floor",
         tabletop: "💡 Tabletop",
@@ -742,8 +761,14 @@ export class OfficeHud {
       };
       const categoryOrder = [
         "all",
-        "library",
+        COZY_STUDIO_TAG,
         "floor",
+        "architecture",
+        "furniture",
+        "tech",
+        "decor",
+        "mounted",
+        "library",
         "tabletop",
         "lab",
         "science",
@@ -756,22 +781,24 @@ export class OfficeHud {
         "office",
         "home",
         "gym",
-        "furniture",
-        "tech",
-        "decor",
-        "mounted",
-        "architecture",
       ];
       const availableCats = new Set(placeables.map((p) => p.category));
+      const isCozyStudioAsset = (item: CatalogEntry) =>
+        item.source === "library" && /^(?:(?:floor|table)-)?cozy-studio-/.test(item.id);
+      if (placeables.some(isCozyStudioAsset)) availableCats.add(COZY_STUDIO_TAG);
       if (placeables.some((item) => item.source === "library")) availableCats.add("library");
       if (placeables.some(isMountedAsset)) availableCats.add("mounted");
       const filterEl = document.getElementById("catalog-filters");
       if (filterEl) {
+        const focusedCategory = filterEl.querySelector<HTMLButtonElement>("button:focus-visible")?.dataset.category;
         filterEl.innerHTML = "";
         for (const cat of categoryOrder) {
           if (cat !== "all" && !availableCats.has(cat)) continue;
           const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.category = cat;
           btn.className = `cat-filter-btn ${this.catalogCategory === cat ? "active" : ""}`;
+          btn.setAttribute("aria-pressed", String(this.catalogCategory === cat));
           btn.textContent = categoryLabels[cat] ?? cat;
           btn.addEventListener("click", () => {
             this.catalogCategory = cat;
@@ -781,10 +808,12 @@ export class OfficeHud {
             this.cb.onDecorateChanged();
           });
           filterEl.appendChild(btn);
+          if (cat === focusedCategory) btn.focus({ preventScroll: true });
         }
       }
 
       const scope = placeables.filter((item) => this.catalogCategory === "all" ||
+        (this.catalogCategory === COZY_STUDIO_TAG && isCozyStudioAsset(item)) ||
         (this.catalogCategory === "library" && item.source === "library") ||
         (this.catalogCategory === "mounted" && isMountedAsset(item)) ||
         item.category === this.catalogCategory);
@@ -808,6 +837,7 @@ export class OfficeHud {
       const catEl = document.getElementById("catalog-list")!;
       this.previewObserver?.disconnect();
       this.previewQueue.clear();
+      const focusedAsset = catEl.querySelector<HTMLButtonElement>(".cat-item:focus-visible")?.dataset.assetId;
       catEl.innerHTML = "";
       if (!filteredPlaceables.length) {
         const empty = document.createElement("div");
@@ -820,23 +850,23 @@ export class OfficeHud {
       const pageStart = this.catalogPage * pageSize;
       for (const item of filteredPlaceables.slice(pageStart, pageStart + pageSize)) {
         const btn = document.createElement("button");
-        btn.className = `cat-item ${this.decorate.selectedAssetId === item.id && this.decorate.tool === "place" ? "selected" : ""}`;
-        const thumbUrl = atlas?.getThumbnailDataUrl(state.theme, item.id, 30);
+        const selected = this.decorate.selectedAssetId === item.id && this.decorate.tool === "place";
+        btn.type = "button";
+        btn.dataset.assetId = item.id;
+        btn.className = `cat-item ${selected ? "selected" : ""}`;
+        btn.setAttribute("aria-pressed", String(selected));
+        btn.setAttribute("aria-label", item.id);
+        const thumbUrl = atlas?.getThumbnailDataUrl(state.theme, item.id, CATALOG_THUMBNAIL_SIZE);
         const previewPending = item.source === "library" && atlas && !thumbUrl;
         const thumbHtml = thumbUrl
           ? `<img class="cat-thumb" src="${thumbUrl}" alt="" />`
-          : previewPending ? '<img class="cat-thumb" alt="" />' : "";
+          : previewPending ? '<img class="cat-thumb" alt="" />' : '<span class="cat-thumb" aria-hidden="true"></span>';
         const tags = this.catalogTagsById.get(item.id) ?? [];
         const categoryLabel = getCatalogCategoryLabel(item.category);
         btn.title = [item.id, categoryLabel, ...tags].join(" · ");
         btn.innerHTML = `
-          <span class="cat-item-left">
-            ${thumbHtml}
-            <span class="cat-item-details">
-              <span class="cat-item-name">${escapeHtml(item.id)}</span>
-              <span class="cat-item-keywords">${escapeHtml([categoryLabel, ...tags.slice(0, 3)].join(" · "))}</span>
-            </span>
-          </span>
+          ${thumbHtml}
+          <span class="cat-item-name">${escapeHtml(item.id)}</span>
           <span class="cat-tag">${item.source === "custom" ? "✨ Gemini" : item.layer === "floor" ? "🎨 Floor" : isMountedAsset(item) ? "ติดผนัง" : item.layer === "tabletop" ? "💡 Top" : `${item.footprintTiles[0]}×${item.footprintTiles[1]}`}</span>
         `;
         btn.addEventListener("click", () => {
@@ -852,6 +882,7 @@ export class OfficeHud {
           }
         });
         catEl.appendChild(btn);
+        if (item.id === focusedAsset) btn.focus({ preventScroll: true });
         if (previewPending) {
           const image = btn.querySelector<HTMLImageElement>(".cat-thumb");
           if (image) this.observeLibraryPreview(catEl, image, atlas, state.theme, item.id);
@@ -945,7 +976,7 @@ export class OfficeHud {
     this.previewJobs.set(image, async () => {
       try {
         await atlas.loadLibraryAsset(theme, assetId);
-        const url = atlas.getThumbnailDataUrl(theme, assetId, 30);
+        const url = atlas.getThumbnailDataUrl(theme, assetId, CATALOG_THUMBNAIL_SIZE);
         if (url && image.isConnected) image.src = url;
       } catch {
         this.previewFailures.add(key);

@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "id": "cozy-studio-book-caddy",
+  "category": "furniture",
+  "layer": "object",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [
+    1,
+    1
+  ],
+  "palette": "office-night",
+  "materials": {
+    "bookGreen": {
+      "color": "#5c7b69",
+      "kind": "matte"
+    },
+    "bookRed": {
+      "color": "#9b4e46",
+      "kind": "matte"
+    },
+    "darkOak": {
+      "color": "#734a35",
+      "kind": "wood"
+    },
+    "linenShadow": {
+      "color": "#cdaa89",
+      "kind": "matte"
+    },
+    "oak": {
+      "color": "#bb8759",
+      "kind": "wood"
+    },
+    "paper": {
+      "color": "#e1c69b",
+      "kind": "matte"
+    },
+    "porcelain": {
+      "color": "#e5b478",
+      "kind": "matte"
+    }
+  },
+  "ops": [
+    {
+      "op": "box",
+      "from": [
+        4,
+        7,
+        0
+      ],
+      "to": [
+        27,
+        24,
+        2
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "box",
+      "from": [
+        4,
+        7,
+        3
+      ],
+      "to": [
+        6,
+        24,
+        27
+      ],
+      "material": "oak"
+    },
+    {
+      "op": "box",
+      "from": [
+        25,
+        7,
+        3
+      ],
+      "to": [
+        27,
+        24,
+        27
+      ],
+      "material": "oak"
+    },
+    {
+      "op": "box",
+      "from": [
+        7,
+        7,
+        3
+      ],
+      "to": [
+        24,
+        8,
+        26
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "box",
+      "from": [
+        4,
+        7,
+        3
+      ],
+      "to": [
+        27,
+        24,
+        4
+      ],
+      "material": "oak"
+    },
+    {
+      "op": "box",
+      "from": [
+        4,
+        7,
+        13
+      ],
+      "to": [
+        27,
+        24,
+        14
+      ],
+      "material": "oak"
+    },
+    {
+      "op": "box",
+      "from": [
+        4,
+        7,
+        27
+      ],
+      "to": [
+        27,
+        24,
+        28
+      ],
+      "material": "oak"
+    },
+    {
+      "op": "box",
+      "from": [
+        8,
+        11,
+        5
+      ],
+      "to": [
+        10,
+        21,
+        11
+      ],
+      "material": "bookGreen"
+    },
+    {
+      "op": "box",
+      "from": [
+        11,
+        11,
+        5
+      ],
+      "to": [
+        14,
+        22,
+        12
+      ],
+      "material": "bookRed"
+    },
+    {
+      "op": "box",
+      "from": [
+        15,
+        12,
+        5
+      ],
+      "to": [
+        17,
+        21,
+        10
+      ],
+      "material": "linenShadow"
+    },
+    {
+      "op": "box",
+      "from": [
+        19,
+        11,
+        5
+      ],
+      "to": [
+        23,
+        22,
+        8
+      ],
+      "material": "porcelain"
+    },
+    {
+      "op": "box",
+      "from": [
+        8,
+        12,
+        15
+      ],
+      "to": [
+        16,
+        21,
+        17
+      ],
+      "material": "bookRed"
+    },
+    {
+      "op": "box",
+      "from": [
+        9,
+        13,
+        17
+      ],
+      "to": [
+        15,
+        21,
+        19
+      ],
+      "material": "paper"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        21,
+        17
+      ],
+      "zFrom": 15,
+      "zTo": 21,
+      "radius": 3,
+      "material": "porcelain"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        21,
+        17
+      ],
+      "zFrom": 21,
+      "zTo": 21,
+      "radius": 1,
+      "material": "darkOak"
+    }
+  ]
+}

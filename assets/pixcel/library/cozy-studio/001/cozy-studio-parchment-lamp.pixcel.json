@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "cozy-studio-parchment-lamp",
+  "category": "decor",
+  "layer": "object",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [
+    1,
+    1
+  ],
+  "palette": "office-night",
+  "materials": {
+    "brass": {
+      "color": "#b89653",
+      "kind": "metal"
+    },
+    "darkOak": {
+      "color": "#734a35",
+      "kind": "wood"
+    },
+    "linen": {
+      "color": "#e8ceb0",
+      "kind": "matte"
+    },
+    "linenShadow": {
+      "color": "#cdaa89",
+      "kind": "matte"
+    }
+  },
+  "ops": [
+    {
+      "op": "cylinder",
+      "center": [
+        14,
+        16
+      ],
+      "zFrom": 0,
+      "zTo": 2,
+      "radius": 7,
+      "material": "brass"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        14,
+        16
+      ],
+      "zFrom": 2,
+      "zTo": 37,
+      "radius": 1,
+      "material": "darkOak"
+    },
+    {
+      "op": "line",
+      "from": [
+        14,
+        16,
+        36
+      ],
+      "to": [
+        21,
+        16,
+        42
+      ],
+      "material": "brass"
+    },
+    {
+      "op": "line",
+      "from": [
+        21,
+        16,
+        42
+      ],
+      "to": [
+        23,
+        15,
+        42
+      ],
+      "material": "brass"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        23,
+        15
+      ],
+      "zFrom": 32,
+      "zTo": 34,
+      "radius": 7,
+      "material": "linenShadow"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        23,
+        15
+      ],
+      "zFrom": 35,
+      "zTo": 37,
+      "radius": 6,
+      "material": "linen"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        23,
+        15
+      ],
+      "zFrom": 38,
+      "zTo": 40,
+      "radius": 5,
+      "material": "linen"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        23,
+        15
+      ],
+      "zFrom": 41,
+      "zTo": 42,
+      "radius": 4,
+      "material": "linen"
+    },
+    {
+      "op": "cylinder",
+      "center": [
+        23,
+        15
+      ],
+      "zFrom": 43,
+      "zTo": 44,
+      "radius": 2,
+      "material": "brass"
+    },
+    {
+      "op": "box",
+      "from": [
+        8,
+        17,
+        3
+      ],
+      "to": [
+        10,
+        18,
+        3
+      ],
+      "material": "darkOak"
+    }
+  ]
+}

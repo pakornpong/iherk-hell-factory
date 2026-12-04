@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "id": "cozy-studio-linen-partition",
+  "category": "architecture",
+  "layer": "object",
+  "outlineMode": "silhouette",
+  "tilePreset": "64x32",
+  "voxelsPerTile": 32,
+  "footprintTiles": [
+    1,
+    1
+  ],
+  "palette": "office-night",
+  "materials": {
+    "darkOak": {
+      "color": "#734a35",
+      "kind": "wood"
+    },
+    "linen": {
+      "color": "#e8ceb0",
+      "kind": "matte"
+    },
+    "linenShadow": {
+      "color": "#cdaa89",
+      "kind": "matte"
+    },
+    "oak": {
+      "color": "#bb8759",
+      "kind": "wood"
+    }
+  },
+  "ops": [
+    {
+      "op": "box",
+      "from": [
+        2,
+        13,
+        3
+      ],
+      "to": [
+        29,
+        17,
+        37
+      ],
+      "material": "linen"
+    },
+    {
+      "op": "box",
+      "from": [
+        2,
+        13,
+        3
+      ],
+      "to": [
+        29,
+        17,
+        12
+      ],
+      "material": "linenShadow"
+    },
+    {
+      "op": "box",
+      "from": [
+        2,
+        12,
+        0
+      ],
+      "to": [
+        3,
+        18,
+        39
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "box",
+      "from": [
+        28,
+        12,
+        0
+      ],
+      "to": [
+        29,
+        18,
+        39
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "box",
+      "from": [
+        2,
+        12,
+        4
+      ],
+      "to": [
+        29,
+        18,
+        5
+      ],
+      "material": "oak"
+    },
+    {
+      "op": "box",
+      "from": [
+        2,
+        12,
+        12
+      ],
+      "to": [
+        29,
+        18,
+        13
+      ],
+      "material": "oak"
+    },
+    {
+      "op": "box",
+      "from": [
+        2,
+        12,
+        38
+      ],
+      "to": [
+        29,
+        18,
+        39
+      ],
+      "material": "oak"
+    },
+    {
+      "op": "box",
+      "from": [
+        5,
+        7,
+        0
+      ],
+      "to": [
+        7,
+        22,
+        1
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "box",
+      "from": [
+        25,
+        7,
+        0
+      ],
+      "to": [
+        27,
+        22,
+        1
+      ],
+      "material": "darkOak"
+    },
+    {
+      "op": "box",
+      "from": [
+        8,
+        17,
+        13
+      ],
+      "to": [
+        8,
+        17,
+        36
+      ],
+      "material": "linenShadow"
+    },
+    {
+      "op": "box",
+      "from": [
+        14,
+        17,
+        13
+      ],
+      "to": [
+        14,
+        17,
+        36
+      ],
+      "material": "linenShadow"
+    },
+    {
+      "op": "box",
+      "from": [
+        20,
+        17,
+        13
+      ],
+      "to": [
+        20,
+        17,
+        36
+      ],
+      "material": "linenShadow"
+    }
+  ]
+}
